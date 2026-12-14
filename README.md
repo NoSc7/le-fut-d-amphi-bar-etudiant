@@ -1,4 +1,4 @@
-# Le Fût d'Amphi
+# Le Fut d'Amphi : Bar étudiant
 
 Projet interdisciplinaire BAC2 2026–2027 · Groupe 12
 

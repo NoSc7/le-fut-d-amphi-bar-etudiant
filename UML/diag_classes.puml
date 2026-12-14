@@ -1,4 +1,3 @@
-
 @startuml
 
 title Diagramme de classes - Le Fut d'Amphi
@@ -87,5 +86,29 @@ enum EtatCaisse {
   COMPLETE
   OUVERTE
 }
+
+Utilisateur <|-- Employe
+Utilisateur <|-- Representant
+
+Representant "1" -- "0..*" Commande : effectue
+Employe "0..1" -- "0..*" Commande : traite
+
+Commande "1" -- "1" Bon : genere
+
+Commande "1" -- "1" Retour 
+Employe "1" -- "0..*" Retour : enregistre
+
+Caisse "1" -- "0..*" Retour 
+
+Stock "1" -- "0..*" Commande
+Stock "1" -- "0..*" Retour : actualise
+
+Stock "1" -- "0..*" Caisse : contient
+
+Commande "0..*" -- "0..*" Caisse : concerne
+
+Employe --> RoleEmploye
+Commande --> StatutCommande
+Retour --> EtatCaisse
 
 @enduml

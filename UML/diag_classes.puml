@@ -1,0 +1,21 @@
+
+@startuml
+
+title Diagramme de classes - Le Fut d'Amphi
+
+top to bottom direction
+
+abstract class Utilisateur
+class Employe
+class Representant
+class Commande
+class Bon
+class Caisse
+class Retour
+class Stock
+
+enum RoleEmploye
+enum StatutCommande
+enum EtatCaisse
+
+@enduml

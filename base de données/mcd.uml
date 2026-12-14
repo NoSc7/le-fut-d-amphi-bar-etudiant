@@ -1,0 +1,79 @@
+@startuml MCD_Fut_dAmphi
+title MCD - Le Fût d'Amphi
+hide circle
+hide empty methods
+skinparam linetype ortho
+
+entity UTILISATEUR {
+  <u>id_utilisateur</u>
+  --
+  nom
+  prenom
+  identifiant
+  mot_de_passe
+  actif
+}
+
+entity EMPLOYE {
+  matricule
+  role
+  est_responsable
+}
+
+entity REPRESENTANT {
+  id_cercle
+  nom_cercle
+}
+
+entity COMMANDE {
+  <u>numero</u>
+  --
+  date_creation
+  date_retrait_prevue
+  activite
+  statut
+}
+
+entity BON {
+  <u>numero_bon</u>
+  --
+  date_emission
+}
+
+entity STOCK {
+  <u>id_stock</u>
+  --
+  libelle
+  unites_par_caisse
+  quantite_disponible
+}
+
+entity CAISSE {
+  <u>id_caisse</u>
+  --
+  statut
+}
+
+entity RETOUR {
+  <u>numero_retour</u>
+  --
+  date_retour
+  etat_caisse
+  montant_rembourse
+  a_verifier
+  remarque
+}
+
+UTILISATEUR <|-- EMPLOYE
+UTILISATEUR <|-- REPRESENTANT
+
+REPRESENTANT "0,n" -- "1,1" COMMANDE : effectuer
+EMPLOYE "0,n" -- "0,1" COMMANDE : traiter
+COMMANDE "0,1" -- "1,1" BON : générer
+COMMANDE "1,n" -- "0,n" STOCK : comprendre\n(quantite_commandee)
+STOCK "0,n" -- "1,1" CAISSE : contenir
+COMMANDE "0,n" -- "0,n" CAISSE : concerner\n(date_sortie)
+COMMANDE "0,n" -- "1,1" RETOUR : retourner
+CAISSE "0,n" -- "1,1" RETOUR : porter_sur
+EMPLOYE "0,n" -- "1,1" RETOUR : enregistrer
+@enduml

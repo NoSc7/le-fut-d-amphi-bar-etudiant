@@ -5,17 +5,87 @@ title Diagramme de classes - Le Fut d'Amphi
 
 top to bottom direction
 
-abstract class Utilisateur
-class Employe
-class Representant
-class Commande
-class Bon
-class Caisse
-class Retour
-class Stock
+abstract class Utilisateur {
+  nom : String
+  prenom : String
+  identifiant : String
+  mot_de_passe : String
+}
 
-enum RoleEmploye
-enum StatutCommande
-enum EtatCaisse
+class Employe {
+  role : RoleEmploye
+  consulter_commandes()
+  consulter_stock()
+  preparer_commande()
+  enregistrer_retour()
+}
+
+class Representant {
+  id_cercle : Integer
+  passer_commande()
+  modifier_commande()
+  annuler_commande()
+  consulter_historique()
+}
+
+class Commande {
+  numero : Integer
+  date_creation : Date
+  statut : StatutCommande
+  caisses : List<Caisses>
+  quantite_commandee : Integer
+  quantite_retiree : Integer
+  creer_commande()
+  modifier_commande()
+  annuler_commande()
+  confirmer_retrait()
+}
+
+class Bon {
+  numero_bon : Integer
+  date_emission : Date
+  generer_bon()
+  imprimer_bon()
+}
+
+class Caisse {
+  id_caisse : Integer
+}
+
+class Retour {
+  numero_retour : Integer
+  date_retour : Date
+  id_caisse : Integer
+  etat_caisse : EtatCaisse
+  montant_rembourse : Decimal
+  enregistrer_retour()
+  verifier_caisse()
+  calculer_remboursement()
+}
+
+class Stock {
+  quantite_disponible : Integer
+  mettre_a_jour_stock()
+  consulter_stock()
+}
+
+enum RoleEmploye {
+  COMPTOIR
+  RESERVE
+  RESPONSABLE
+}
+
+enum StatutCommande {
+  EN_ATTENTE
+  EN_TRAITEMENT
+  PRETE
+  RETIREE
+  ANNULEE
+}
+
+enum EtatCaisse {
+  COMPLETE
+  OUVERTE
+}
 
 @enduml

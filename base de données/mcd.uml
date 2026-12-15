@@ -1,8 +1,6 @@
 @startuml MCD_Fut_dAmphi
 title MCD - Le Fût d'Amphi
-hide circle
-hide empty methods
-skinparam linetype ortho
+allowmixing
 
 entity UTILISATEUR {
   <u>id_utilisateur</u>
@@ -32,12 +30,7 @@ entity COMMANDE {
   date_retrait_prevue
   activite
   statut
-}
-
-entity BON {
-  <u>numero_bon</u>
-  --
-  date_emission
+  date_emission_bon
 }
 
 entity STOCK {
@@ -64,16 +57,42 @@ entity RETOUR {
   remarque
 }
 
-UTILISATEUR <|-- EMPLOYE
-UTILISATEUR <|-- REPRESENTANT
+' ---- Généralisation : partition (+) = exclusion + totalité
+label "+" as GEN
+GEN -up-|> UTILISATEUR
+EMPLOYE -up- GEN
+REPRESENTANT -up- GEN
 
-REPRESENTANT "0,n" -- "1,1" COMMANDE : effectuer
-EMPLOYE "0,n" -- "0,1" COMMANDE : traiter
-COMMANDE "0,1" -- "1,1" BON : générer
-COMMANDE "1,n" -- "0,n" STOCK : comprendre\n(quantite_commandee)
-STOCK "0,n" -- "1,1" CAISSE : contenir
-COMMANDE "0,n" -- "0,n" CAISSE : concerner\n(date_sortie)
-COMMANDE "0,n" -- "1,1" RETOUR : retourner
-CAISSE "0,n" -- "1,1" RETOUR : porter_sur
-EMPLOYE "0,n" -- "1,1" RETOUR : enregistrer
+usecase "effectuer" as effectuer
+usecase "traiter" as traiter
+usecase "comprendre\n--\nquantite_commandee" as comprendre
+usecase "contenir" as contenir
+usecase "concerner\n--\ndate_sortie" as concerner
+usecase "retourner" as retourner
+usecase "porter_sur" as porter_sur
+usecase "enregistrer" as enregistrer
+
+REPRESENTANT "0,n" -- effectuer
+effectuer -- "1,1" COMMANDE
+
+EMPLOYE "0,n" -- traiter
+traiter -- "0,1" COMMANDE
+
+COMMANDE "1,n" -- comprendre
+comprendre -- "0,n" STOCK
+
+STOCK "0,n" -- contenir
+contenir -- "1,1" CAISSE
+
+COMMANDE "0,n" -- concerner
+concerner -- "0,n" CAISSE
+
+COMMANDE "0,n" -- retourner
+retourner -- "1,1" RETOUR
+
+CAISSE "0,n" -- porter_sur
+porter_sur -- "1,1" RETOUR
+
+EMPLOYE "0,n" -- enregistrer
+enregistrer -- "1,1" RETOUR
 @enduml

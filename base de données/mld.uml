@@ -1,0 +1,96 @@
+@startuml MCD_Fut_dAmphi
+title MCD - Le Fût d'Amphi
+allowmixing
+
+entity UTILISATEUR {
+  <u>id_utilisateur</u>
+  --
+  nom
+  prenom
+  identifiant
+  mot_de_passe
+  actif
+}
+
+entity EMPLOYE {
+  matricule
+  role
+  est_responsable
+}
+
+entity REPRESENTANT {
+  id_cercle
+  nom_cercle
+}
+
+entity COMMANDE {
+  <u>numero</u>
+  --
+  date_creation
+  date_retrait_prevue
+  activite
+  statut
+  date_emission_bon
+  id_cercle
+  
+}
+
+entity STOCK {
+  <u>id_stock</u>
+  --
+  libelle
+  unites_par_caisse
+  quantite_disponible
+}
+
+entity CAISSE {
+  <u>id_caisse</u>
+  --
+  statut
+}
+
+entity RETOUR {
+  <u>numero_retour</u>
+  --
+  date_retour
+  etat_caisse
+  montant_rembourse
+  a_verifier
+  remarque
+}
+
+usecase "effectuer" as effectuer
+usecase "traiter" as traiter
+usecase "comprendre\n--\nquantite_commandee" as comprendre
+usecase "contenir" as contenir
+usecase "concerner\n--\ndate_sortie" as concerner
+usecase "retourner" as retourner
+usecase "porter_sur" as porter_sur
+usecase "enregistrer" as enregistrer
+
+
+UTILISATEUR <-- EMPLOYE
+UTILISATEUR <-- REPRESENTANT
+
+REPRESENTANT <-- COMMANDE
+
+EMPLOYE <-- COMMANDE
+
+COMMANDE "1,n" -- comprendre
+comprendre -- "0,n" STOCK
+
+STOCK "0,n" -- contenir
+contenir -- "1,1" CAISSE
+
+COMMANDE "0,n" -- concerner
+concerner -- "0,n" CAISSE
+
+COMMANDE "0,n" -- retourner
+retourner -- "1,1" RETOUR
+
+CAISSE "0,n" -- porter_sur
+porter_sur -- "1,1" RETOUR
+
+EMPLOYE "0,n" -- enregistrer
+enregistrer -- "1,1" RETOUR
+@enduml

@@ -62,6 +62,7 @@ entity RETOUR {
   a_verifier
   remarque
   numero
+  id_caisse
   id_utilisateur
 }
 
@@ -73,7 +74,8 @@ entity concerner {
 }
 
 entity comprendre {
-  quantite_disponible
+  quantite_commandee
+  quantite_confirmee
   numero
   id_stock
 }

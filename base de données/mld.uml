@@ -13,12 +13,16 @@ entity UTILISATEUR {
 }
 
 entity EMPLOYE {
+  <u>id_utilisateur</u>
+  --
   matricule
   role
   est_responsable
 }
 
 entity REPRESENTANT {
+  <u>id_utilisateur</u>
+  --
   id_cercle
   nom_cercle
 }
@@ -31,8 +35,7 @@ entity COMMANDE {
   activite
   statut
   date_emission_bon
-  id_cercle
-  
+  id_utilisateur
 }
 
 entity STOCK {
@@ -47,6 +50,7 @@ entity CAISSE {
   <u>id_caisse</u>
   --
   statut
+  id_stock
 }
 
 entity RETOUR {
@@ -57,16 +61,22 @@ entity RETOUR {
   montant_rembourse
   a_verifier
   remarque
+  numero
+  id_utilisateur
 }
 
-usecase "effectuer" as effectuer
-usecase "traiter" as traiter
-usecase "comprendre\n--\nquantite_commandee" as comprendre
-usecase "contenir" as contenir
-usecase "concerner\n--\ndate_sortie" as concerner
-usecase "retourner" as retourner
-usecase "porter_sur" as porter_sur
-usecase "enregistrer" as enregistrer
+
+entity concerner {
+  date_sortie
+  numero
+  id_caisse
+}
+
+entity comprendre {
+  quantite_disponible
+  numero
+  id_stock
+}
 
 
 UTILISATEUR <-- EMPLOYE
@@ -76,21 +86,17 @@ REPRESENTANT <-- COMMANDE
 
 EMPLOYE <-- COMMANDE
 
-COMMANDE "1,n" -- comprendre
-comprendre -- "0,n" STOCK
+COMMANDE <-- comprendre
+comprendre --> STOCK
 
-STOCK "0,n" -- contenir
-contenir -- "1,1" CAISSE
+STOCK <-- CAISSE
 
-COMMANDE "0,n" -- concerner
-concerner -- "0,n" CAISSE
+COMMANDE <-- concerner
+concerner --> CAISSE
 
-COMMANDE "0,n" -- retourner
-retourner -- "1,1" RETOUR
+COMMANDE <-- RETOUR
 
-CAISSE "0,n" -- porter_sur
-porter_sur -- "1,1" RETOUR
+CAISSE <-- RETOUR
 
-EMPLOYE "0,n" -- enregistrer
-enregistrer -- "1,1" RETOUR
+EMPLOYE <-- RETOUR
 @enduml

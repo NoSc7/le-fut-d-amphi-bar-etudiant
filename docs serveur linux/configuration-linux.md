@@ -1,54 +1,84 @@
-# Configuration de FutAmphi-Linux
+# Serveur Linux du Fût d’Amphi
 
-Réglages relevés le 14 décembre 2026. Le [journal](journal-serveur-linux.md) reprend les essais et les écarts avec le script SW1 publié depuis.
+Groupe 12 – Noah S. – 16 décembre 2026
 
-| Élément | Configuration |
+## Les sites du bar
+
+J’ai testé les deux espaces depuis mon PC en HTTPS. L’intranet affiche « Intranet du Fût d’Amphi » et l’extranet affiche « Espace des cercles ». Les deux arrivent sur `/index.php?action=connexion`. Le navigateur utilise le même serveur pour les deux sites. C’est le nom demandé qui permet à Apache de choisir le bon dossier.
+
+| Adresse | Dossier servi par Apache |
 | --- | --- |
-| Hyper-V | Génération 2, 2 vCPU, 4 Go de RAM, disque système de 40 Gio |
-| Système | AlmaLinux 9.9 Minimal, `futamphi-linux`, Europe/Brussels, NTP actif |
-| Réseau externe | `FutAmphi-Ethernet`, carte Realtek, port 1/2 non tagué, VLAN 20 lors du test |
-| NetworkManager | Profil `futamphi-bar`, interface `eth0`, IPv4 statique `192.168.1.2/26` |
-| Routage | Passerelle prévue `192.168.1.62` injoignable lors du test, DNS absent |
-| Apache | HTTP sur TCP 80, fichier `/etc/httpd/conf.d/futamphi.conf`, racine `/var/www/futamphi/public`, indexation désactivée |
-| Services au démarrage | `httpd`, `php-fpm`, `firewalld` |
-| Accès | SELinux Enforcing, zone public sur eth0, HTTP et SSH autorisés, règle Cockpit retirée |
-| Comptes | Trois comptes ajoutés au groupe `wheel`. Connexion par clé et sudo à confirmer pour chacun |
-| Stockage | Disque de 4 Gio, XFS sous `/srv/quotas`, montage par UUID dans `/etc/fstab` avec `uquota` |
-| Quotas | Quatre comptes, 400 Mio souples, 500 Mio maximum, grâce de 7 jours |
+| https://intranet.futamphi.lan/ | `/var/www/futamphi-app/public/intranet` |
+| https://extranet.futamphi.lan/ | `/var/www/futamphi-app/public/extranet` |
 
-## Contrôles sur la VM après redémarrage
+J’ai gardé la page « Le Fut d'Amphi - serveur web OK » sur `www`. Elle sert à vérifier rapidement qu’Apache répond. On la retrouve aussi sur le port 80. Pour accéder à l’application, on utilise les deux adresses du tableau en HTTPS.
+
+Les deux espaces sont définis dans `/etc/httpd/conf.d/futamphi-sites.conf`. Le fichier `futamphi-https.conf` gère `www`. J’ai vérifié la configuration d’Apache et de PHP-FPM, puis chargé les pages de connexion, la feuille de style et le JavaScript. Tous ces fichiers ont répondu avec le code 200.
+
+Mon PC accepte les certificats des trois sites. Celui de `www` expire le 15 mars 2027 et celui des deux espaces le 16 mars 2027.
+
+## Réseau et heure
+
+La VM `futamphi-linux` tourne sous AlmaLinux 9.9 sur Hyper-V. Le profil `futamphi-bar` donne à `eth0` l’adresse fixe `192.168.1.2/26`. La passerelle `192.168.1.62` répond au ping depuis la VM. Le serveur DNS Windows `192.168.1.1` renvoie `192.168.1.2` pour les trois noms.
+
+L’horloge de la VM retardait d’un peu plus de trois minutes. Les quatre serveurs de temps externes ne répondaient plus. Pour que la VM garde l’heure sur le réseau du bar même sans Internet, j’ai ajouté cette ligne dans `/etc/chrony.conf` en gardant les sources AlmaLinux existantes.
+
+```conf
+refclock PHC /dev/ptp_hyperv refid HYPR poll 2 dpoll -2 stratum 3 prefer
+```
+
+Après le redémarrage de Chrony, `chronyc -n sources` affichait `#* HYPR`. La VM suit donc l’horloge du PC qui l’héberge. Chrony a corrigé un retard de 185,49 secondes. J’ai comparé l’heure renvoyée par les trois sites avec celle du PC. Elles correspondaient à la seconde près.
+
+Après le redémarrage de Chrony, j’ai retrouvé une requête du switch dans `chronyc -n clients` et aucun rejet. Windows reste sa source préférée d’après le [journal](journal-serveur-linux.md). Au moment du test, Windows répondait aux requêtes NTP mais se déclarait non synchronisé. Je n’ai pas provoqué de basculement sur le switch.
+
+## Services et accès
+
+Apache, PHP-FPM, MariaDB, SSH, firewalld, Chrony et cron sont actifs et démarrent avec la VM. Aucune unité systemd n’était en échec au moment du contrôle.
+
+J’ai vérifié les quatre erreurs du 16 décembre dans le journal système.
+
+- À 9 h 14 et à 14 h 39, `dnf makecache` n’a pas pu actualiser le dépôt AppStream. La VM n’arrivait pas à résoudre `mirrors.almalinux.org` et, au second essai, `ftp.belnet.be`. Les noms internes du bar fonctionnent. Il faudra retester les dépôts avec un accès Internet.
+- À 16 h 20, une demande `sudo` interrompue a généré deux messages pour le même processus. Les commandes suivantes avec `sudo` ont fonctionné.
+
+SELinux est en mode `Enforcing`. La carte `eth0` est dans la zone `public` de firewalld. Elle autorise SSH, HTTP, HTTPS et le client DHCPv6. Pour NTP, une règle séparée autorise uniquement le switch (`192.168.1.62`) sur le port UDP 123. Chrony applique la même restriction. Le test depuis mon PC expire donc comme prévu.
+
+Les quatre comptes du groupe sont dans `wheel`. J’ai retrouvé le fichier `authorized_keys` pour Noah, Moufid, Zachari et Vincenzo.
+
+## Disques et quotas
+
+La VM voit deux processeurs virtuels et 3 Gio de mémoire. Sur le disque système de 40 Gio, la partition racine est utilisée à 7 %. Le deuxième disque de 4 Gio est monté sur `/srv/quotas` en XFS.
+
+J’ai vérifié que XFS comptabilise les écritures et applique les limites aux quatre comptes. Chacun peut dépasser 400 Mio pendant sept jours, sans aller au-delà de 500 Mio. Ces limites concernent uniquement les fichiers placés sur `/srv/quotas`.
+
+## Base de données et sauvegardes
+
+MariaDB 10.5.29 écoute sur `127.0.0.1:3306`. PHP dispose de `mysqli`, `pdo_mysql` et du module LDAP.
+
+Le script installé sauvegarde `futamphi` (21 tables et vues au total). L’autre base, `fut_amphi`, est vide. J’ai compté 16 instructions `CREATE TABLE` dans l’export. Le projet prévoit 16 tables et 5 vues. Il reste à contrôler les vues après restauration.
+
+La tâche cron de root lance `/usr/local/sbin/backup.sh` chaque jour à 2 h. J’ai contrôlé la dernière sauvegarde disponible dans `/var/backups/futamphi`, celle du 16 décembre à 13 h 56. Le fichier SQL compressé passe le test gzip et l’archive web contient bien les deux fichiers `index.php` de l’intranet et de l’extranet.
+
+Le 14 décembre, j’avais restauré les fichiers du site et les configurations Apache et firewalld dans un dossier temporaire. Il reste à tester la restauration de la base et à vérifier qu’une copie existe en dehors de la VM.
+
+## Commandes utilisées sur la VM
 
 ```bash
-hostnamectl
-timedatectl
-nmcli -f ipv4.method,ipv4.addresses,ipv4.gateway,ipv4.dns connection show futamphi-bar
-ip -br -4 addr show eth0
+ip -br -4 addr
 ip route
-ping -c 3 192.168.1.1
+getent hosts www.futamphi.lan intranet.futamphi.lan extranet.futamphi.lan
+chronyc -n sources
+chronyc tracking
+sudo chronyc -n clients
+sudo journalctl -b -p err --no-pager
+sudo journalctl -b -u dnf-makecache.service --no-pager
+systemctl --failed
+systemctl is-active httpd php-fpm mariadb sshd firewalld chronyd crond
 sudo httpd -t
 sudo httpd -S
-systemctl is-enabled httpd php-fpm firewalld
-systemctl is-active httpd php-fpm firewalld
-getenforce
-sudo firewall-cmd --get-active-zones
-sudo firewall-cmd --zone=public --list-services
-getent group wheel
-curl -fsS http://localhost/
-sudo findmnt --verify
-findmnt --mountpoint /srv/quotas
+sudo php-fpm -t
+sudo firewall-cmd --zone=public --list-all
+sudo sshd -T | grep -E '^(passwordauthentication|permitrootlogin|pubkeyauthentication) '
+findmnt /srv/quotas
 sudo xfs_quota -x -c 'state -u' -c 'report -h -u' /srv/quotas
+sudo crontab -l
 ```
-
-Vérifier que les trois services sont actifs, qu’Apache indique `Syntax OK` et que XFS affiche `Accounting: ON` et `Enforcement: ON` avec les quatre limites.
-
-Depuis Windows Server, lancer `curl.exe -fsS http://192.168.1.2/`. La réponse attendue contient `Le Fut d'Amphi - serveur web OK`. Ce test vérifie la page d’accueil HTTP. Il ne valide ni PHP ni la passerelle.
-
-## Sauvegarde locale
-
-L’archive contient le site, les configurations Apache de `conf.d` et les zones firewalld. Pour consulter son contenu sans écraser les fichiers en service, lancer la commande suivante.
-
-```bash
-sudo tar -tzf /var/backups/futamphi/web-2026-12-14-140503.tar.gz
-```
-
-La restauration des fichiers a été testée dans un dossier temporaire. La copie hors VM et la restauration de la base restent à prévoir.

@@ -1,104 +1,76 @@
-@startuml MCD_Fut_dAmphi
-title MCD - Le Fût d'Amphi
-allowmixing
-
-entity UTILISATEUR {
-  <u>id_utilisateur</u>
-  --
-  nom
-  prenom
-  identifiant
-  mot_de_passe
-  actif
-}
+@startuml MLD_Fut_dAmphi
+title MLD - Le Fût d'Amphi
+hide circle
+hide empty methods
+skinparam classAttributeIconSize 0
 
 entity EMPLOYE {
-  <u>id_utilisateur</u>
+  <u>id_employe</u>
   --
-  matricule
-  role
-  est_responsable
+  login
+  mot_de_passe
+  nom
+  prenom
+  departement
+  fonction
 }
 
 entity REPRESENTANT {
-  <u>id_utilisateur</u>
+  <u>id_representant</u>
   --
-  id_cercle
-  nom_cercle
+  login
+  mot_de_passe
+  nom
+  prenom
+  cercle
 }
 
 entity COMMANDE {
-  <u>numero</u>
+  <u>id_commande</u>
   --
-  date_creation
-  date_retrait_prevue
   activite
+  date_commande
+  date_retrait
+  date_retour
   statut
-  date_emission_bon
-  id_utilisateur
+  #id_representant
 }
 
-entity STOCK {
-  <u>id_stock</u>
+entity BOISSON {
+  <u>id_boisson</u>
   --
   libelle
   unites_par_caisse
-  quantite_disponible
+  prix_caisse
+  stock
 }
 
-entity CAISSE {
-  <u>id_caisse</u>
+entity LIGNE_COMMANDE {
+  <u>#id_commande</u>
+  <u>#id_boisson</u>
   --
-  statut
-  id_stock
+  qte_demandee
+  qte_confirmee
+  qte_retiree
+  qte_rendue_complete
+  qte_rendue_ouverte
+  prix_caisse
 }
 
-entity RETOUR {
-  <u>numero_retour</u>
+entity DOCUMENT {
+  <u>id_document</u>
   --
-  date_retour
-  etat_caisse
-  montant_rembourse
-  a_verifier
-  remarque
-  numero
-  id_caisse
-  id_utilisateur
+  titre
+  categorie
+  fichier
+  date_depot
+  #id_employe
+  #id_commande
 }
 
-
-entity concerner {
-  date_sortie
-  numero
-  id_caisse
-}
-
-entity comprendre {
-  quantite_commandee
-  quantite_confirmee
-  numero
-  id_stock
-}
-
-
-UTILISATEUR <-- EMPLOYE
-UTILISATEUR <-- REPRESENTANT
-
-REPRESENTANT <-- COMMANDE
-
-EMPLOYE <-- COMMANDE
-
-COMMANDE <-- comprendre
-comprendre --> STOCK
-
-STOCK <-- CAISSE
-
-COMMANDE <-- concerner
-concerner --> CAISSE
-
-COMMANDE <-- RETOUR
-
-CAISSE <-- RETOUR
-
-EMPLOYE <-- RETOUR
+COMMANDE --> REPRESENTANT
+LIGNE_COMMANDE --> COMMANDE
+LIGNE_COMMANDE --> BOISSON
+DOCUMENT --> EMPLOYE
+DOCUMENT --> COMMANDE
 @enduml

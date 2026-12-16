@@ -1,6 +1,6 @@
 # Journal de bord — Serveur Linux du Fût d’Amphi
 
-**Groupe 12 · Noah**
+**Groupe 12 · Noah S.**
 
 ## 15 décembre 2026
 
@@ -14,7 +14,7 @@ J’ai comparé le câblage testé la veille avec le script du switch publié su
 
 Le script SW1 intégré à `main` par la PR #52 affecte le VLAN 20 aux invités et le VLAN 5 aux serveurs. Il garde Linux sur 1/2, place Windows sur 1/1 et désactive 1/3. Vérifier le câblage et les VLAN actifs avant de refaire les tests de la [fiche de configuration Linux](configuration-linux.md).
 
-J’ai aussi relevé qu’il fallait remettre en place la synchronisation de l’heure (NTP) sur le switch. La synchronisation reste à confirmer.
+J’ai aussi relevé qu’il fallait remettre en place la synchronisation de l’heure (NTP) sur le switch. La synchronisation appliquée, le switch se synchronise sur le Serveur Windows en "prefer" et en cas de secours sur le serveur Linux grâce a Chrony.
 
 ## 14 décembre 2026
 

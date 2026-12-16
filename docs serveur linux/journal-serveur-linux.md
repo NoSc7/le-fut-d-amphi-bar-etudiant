@@ -2,6 +2,16 @@
 
 **Groupe 12 · Noah S.**
 
+## 16 décembre 2026
+
+J’ai testé l’intranet et l’extranet depuis mon PC. Les deux adresses utilisent la même IP, mais chacune ouvre la bonne page de connexion en HTTPS. J’ai aussi vérifié le chargement du CSS et du JavaScript.
+
+La VM avait un peu plus de trois minutes de retard. Les serveurs NTP externes ne répondaient plus. J’ai ajouté l’horloge de l’hôte Hyper-V dans Chrony, puis redémarré le service. Linux a rattrapé 185 secondes. J’ai ensuite retrouvé une requête du switch dans la liste des clients NTP.
+
+J’ai vérifié les quotas et la sauvegarde de 13 h 56. Le script sauvegarde bien la base `futamphi`. Celle avec le tiret bas, `fut_amphi`, est vide. J’ai contrôlé les archives, il me reste à restaurer la base pour vérifier les données et les vues.
+
+J’ai repris les commandes et le détail des quatre erreurs du journal système dans la [configuration Linux](configuration-linux.md).
+
 ## 15 décembre 2026
 
 ### Documentation du serveur

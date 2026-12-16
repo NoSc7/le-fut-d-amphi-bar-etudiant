@@ -56,7 +56,7 @@ no ip service snmp
 no ip service secure-http
 
 ! compte admin (login: admin) et authentification locale
-user admin password NotCiscoManAdmin
+! Definir le mot de passe admin en console, hors du depot.
 aaa authentication ssh "local"
 aaa authentication console "local"
 

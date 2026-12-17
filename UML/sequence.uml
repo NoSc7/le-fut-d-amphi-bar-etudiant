@@ -1,0 +1,54 @@
+@startuml sequence_commande
+
+actor "Représentant" as Rep
+actor "Coordination" as Coo
+participant "index.php\n(contrôleur frontal)" as FC
+participant "Router" as R
+participant "CommandeController" as C
+participant "CommandeModel\nBoissonModel" as M
+database "MariaDB\nfutamphi" as BDD
+participant "Vue" as V
+
+== Le représentant passe une commande (extranet) ==
+Rep -> FC : POST index.php?action=enregistrer\n(activité, dates, quantités, jeton)
+FC -> R : traiterRequete()
+R -> R : session_start()\njeton CSRF correct ? connecté ?
+R -> C : enregistrer($_POST)
+C -> C : vérifie les champs\n(strip_tags, dates, quantités 0 à 50)
+C -> M : creer(idRepresentant, activité, dates, quantités)
+M -> BDD : INSERT INTO commande ... (requête préparée)
+M -> BDD : INSERT INTO ligne_commande ...
+BDD --> M : id_commande
+M --> C : id_commande
+C --> Rep : redirection vers ?action=commande&id=…\n(Post/Redirect/Get)
+Rep -> FC : GET index.php?action=commande&id=…
+FC -> R : traiterRequete()
+R -> C : afficher(id)
+C -> M : getCommande(id), getLignes(id)
+M -> BDD : SELECT ... WHERE id_commande = ?
+BDD --> M : lignes
+M --> C : tableaux
+C -> V : generer(commande, lignes)
+V --> Rep : page HTML « Commande envoyée » (statut En attente)
+
+== La coordination confirme (intranet) ==
+Coo -> FC : POST index.php?action=traiter\n(id, action=confirmer, quantités, jeton)
+FC -> R : traiterRequete()
+R -> C : traiter($_POST)
+C -> C : action permise ?\n(département COORDINATION + statut EN_ATTENTE)
+C -> M : getBoissons()
+M -> BDD : SELECT stock et caisses réservées
+BDD --> M : disponibles
+C -> C : quantités <= disponibles ?
+
+alt stock suffisant
+  C -> M : confirmer(id, quantités)
+  M -> BDD : UPDATE ligne_commande SET qte_confirmee\nUPDATE commande SET statut = 'CONFIRMEE'
+  C --> Coo : redirection + message « Commande confirmée »
+else pas assez de caisses
+  C -> R : Exception
+  R -> V : generer erreur
+  V --> Coo : page d'erreur « Pas assez de caisses »
+end
+
+@enduml

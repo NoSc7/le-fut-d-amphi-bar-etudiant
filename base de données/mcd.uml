@@ -1,0 +1,70 @@
+@startuml MCD_Fut_dAmphi
+title MCD - Le Fût d'Amphi
+allowmixing
+
+entity EMPLOYE {
+  <u>id_employe</u>
+  --
+  login
+  mot_de_passe
+  nom
+  prenom
+  departement
+  fonction
+}
+
+entity REPRESENTANT {
+  <u>id_representant</u>
+  --
+  login
+  mot_de_passe
+  nom
+  prenom
+  cercle
+}
+
+entity COMMANDE {
+  <u>id_commande</u>
+  --
+  activite
+  date_commande
+  date_retrait
+  date_retour
+  statut
+}
+
+entity BOISSON {
+  <u>id_boisson</u>
+  --
+  libelle
+  unites_par_caisse
+  prix_caisse
+  stock
+}
+
+entity DOCUMENT {
+  <u>id_document</u>
+  --
+  titre
+  categorie
+  fichier
+  date_depot
+}
+
+usecase "passer" as passer
+usecase "comprendre\n--\nqte_demandee\nqte_confirmee\nqte_retiree\nqte_rendue_complete\nqte_rendue_ouverte\nprix_caisse" as comprendre
+usecase "deposer" as deposer
+usecase "concerner" as concerner
+
+REPRESENTANT "0,n" -- passer
+passer -- "1,1" COMMANDE
+
+COMMANDE "1,n" -- comprendre
+comprendre -- "0,n" BOISSON
+
+EMPLOYE "0,n" -- deposer
+deposer -- "1,1" DOCUMENT
+
+COMMANDE "0,n" -- concerner
+concerner -- "0,1" DOCUMENT
+@enduml

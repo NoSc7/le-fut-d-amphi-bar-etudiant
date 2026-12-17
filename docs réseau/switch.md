@@ -2,9 +2,16 @@
 
 Groupe 12 · Alcatel-Lucent OmniSwitch 6450-P48L · AOS 6
 
+## Documents réseau
+
+- [Plan d’adressage IP](Plan-adressage-IP.ods)
+- [Topologie V5](Schéma-topologique.V5.png) et [version précédente V4](archives/Schéma-topologique.V4.png)
+- [Configuration de SW1](SW1_OS6450_script.txt)
+- [Complément demandé par le client](config_switch_demandeclient.txt) pour NTP et DHCP snooping. Ce fichier désigne le port 1/1 comme port de confiance pour DHCP. Vérifier que le serveur Windows y est raccordé.
+
 ## Câblage prévu par le script du 15 décembre
 
-Le [script SW1](../SW1_OS6450_script.txt) place les deux serveurs dans le VLAN 5. **Avant de l’appliquer, vérifier le port de Windows Server.** Lors des essais du 14 décembre, il était sur 1/3. Le script désactive ce port et prévoit Windows sur 1/1.
+Le [script SW1](SW1_OS6450_script.txt) place les deux serveurs dans le VLAN 5. **Avant de l’appliquer, vérifier le port de Windows Server.** Lors des essais du 14 décembre, il était sur 1/3. Le script désactive ce port et prévoit Windows sur 1/1.
 
 | VLAN | Réseau | Ports et équipements | Adresse de SW1 |
 | --- | --- | --- | --- |

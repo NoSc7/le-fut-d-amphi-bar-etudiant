@@ -1,0 +1,124 @@
+system name SW1
+ip domain-name futamphi.local
+session banner cli "SW1 - Le Fut d'Amphi - Acces reserve au personnel autorise"
+session timeout cli 10
+
+vlan 5 enable name "INFRA_SERVEURS"
+vlan 10 enable name "EMPLOYES"
+vlan 20 enable name "GUESTS"
+vlan 99 enable name "MANAGEMENT"
+vlan 999 enable name "UNUSED"
+
+! serveurs (VLAN 5)
+vlan 5 port default 1/1
+interfaces 1/1 alias "SRV-WIN 192.168.1.1"
+vlan 5 port default 1/2
+interfaces 1/2 alias "SRV-LINUX 192.168.1.2"
+
+! PC3 admin (VLAN 99)
+vlan 99 port default 1/5
+interfaces 1/5 alias "PC3 ADMIN 192.168.1.193"
+
+! PC1 employe (VLAN 10) et PC2 invite (VLAN 20)
+vlan 10 port default 1/10
+interfaces 1/10 alias "PC1 EMPLOYE 192.168.1.65"
+vlan 20 port default 1/20
+interfaces 1/20 alias "PC2 GUEST 192.168.1.129"
+
+! parking dans le VLAN 999
+vlan 999 port default 1/3-4
+vlan 999 port default 1/6-9
+vlan 999 port default 1/11-19
+vlan 999 port default 1/21-48
+
+! arret administratif
+interfaces 1/3-4 admin down
+interfaces 1/6-9 admin down
+interfaces 1/11-19 admin down
+interfaces 1/21-48 admin down
+
+! passerelles et gestion
+ip interface "GW_SERVEURS" address 192.168.1.62 mask 255.255.255.192 vlan 5
+ip interface "GW_EMPLOYES" address 192.168.1.126 mask 255.255.255.192 vlan 10
+ip interface "GW_GUESTS" address 192.168.1.190 mask 255.255.255.192 vlan 20
+ip interface "MANAGEMENT" address 192.168.1.194 mask 255.255.255.252 vlan 99
+
+! relais DHCP vers SRV-WIN (une etendue DHCP par VLAN sur le serveur)
+! VLAN 10 : 192.168.1.65  - .125 / passerelle 192.168.1.126
+! VLAN 20 : 192.168.1.129 - .189 / passerelle 192.168.1.190
+ip helper address 192.168.1.1
+
+ip service ssh
+no ip service telnet
+no ip service ftp
+no ip service http
+no ip service snmp
+no ip service secure-http
+
+! compte admin (login: admin) et authentification locale
+user admin password NotCiscoManAdmin
+aaa authentication ssh "local"
+aaa authentication console "local"
+
+! serveurs (max 2 MAC)
+port-security 1/1 admin-status enable
+port-security 1/1 maximum 3
+port-security 1/1 violation shutdown
+port-security 1/2 admin-status enable
+port-security 1/2 maximum 3
+port-security 1/2 violation shutdown
+
+! PC3 admin et PC1 employe
+port-security 1/5 admin-status enable
+port-security 1/5 maximum 4
+port-security 1/5 violation shutdown
+port-security 1/10 admin-status enable
+port-security 1/10 maximum 5
+port-security 1/10 violation shutdown
+
+! PC2 invite
+port-security 1/20 admin-status enable
+port-security 1/20 maximum 5
+port-security 1/20 violation shutdown
+
+! conditions VLAN 99
+policy condition C_MGMT_TO_MGMT source ip 192.168.1.192 mask 255.255.255.252 destination ip 192.168.1.192 mask 255.255.255.252
+policy condition C_DST_MGMT destination ip 192.168.1.192 mask 255.255.255.252
+
+! conditions reponses vers le VLAN 99
+policy condition C_DST_MGMT_TCP_EST destination ip 192.168.1.192 mask 255.255.255.252 established
+policy condition C_DST_MGMT_ICMP_REPLY destination ip 192.168.1.192 mask 255.255.255.252 icmptype 0
+
+! conditions invites
+policy condition C_GUEST_TO_LAN source ip 192.168.1.128 mask 255.255.255.192 destination ip 192.168.1.0 mask 255.255.255.0
+policy condition C_GUEST_TO_SRV source ip 192.168.1.128 mask 255.255.255.192 destination ip 192.168.1.1
+policy condition C_GUEST_TO_WEB source ip 192.168.1.128 mask 255.255.255.192 destination ip 192.168.1.2 destination tcp port 80
+
+! actions
+policy action A_ACCEPT disposition accept
+policy action A_DROP disposition drop
+
+! regles (precedence haute = evaluee en premier)
+policy rule R_MGMT_SELF precedence 100 condition C_MGMT_TO_MGMT action A_ACCEPT
+policy rule R_GUEST_SRV precedence 90 condition C_GUEST_TO_SRV action A_ACCEPT
+policy rule R_GUEST_WEB precedence 85 condition C_GUEST_TO_WEB action A_ACCEPT
+
+policy rule R_MGMT_TCP_EST precedence 80 condition C_DST_MGMT_TCP_EST action A_ACCEPT
+policy rule R_MGMT_ICMP_REPLY precedence 80 condition C_DST_MGMT_ICMP_REPLY action A_ACCEPT
+
+policy rule R_MGMT_BLOCK precedence 70 condition C_DST_MGMT action A_DROP
+policy rule R_GUEST_BLOCK precedence 60 condition C_GUEST_TO_LAN action A_DROP
+
+! activation
+qos apply
+
+ntp server 192.168.1.2 key 0 version 4 minpoll 6
+ntp client enable
+
+ip helper dhcp-snooping enable
+ip helper dhcp-snooping option-82 data-insertion disable
+ip helper dhcp-snooping binding enable
+ip helper dhcp-snooping port 1/1 trust
+
+write memory
+copy working certified

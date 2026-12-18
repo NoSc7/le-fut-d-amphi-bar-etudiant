@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="920" viewBox="0 0 1220 920"><rect width="100%" height="100%" fill="white"/><text x="20" y="32" font-size="20" font-weight="bold" style="font-family:DejaVu Sans,Arial,sans-serif">MLD - Le Fût d'Amphi</text><defs><marker id="pointe" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1d4f91"/></marker></defs><path d="M330,239 C270,239 243.0,113 183.0,113" fill="none" stroke="#1d4f91" stroke-width="1.6" marker-end="url(#pointe)"/><path d="M640,113 C580,113 551.6,113 491.6,113" fill="none" stroke="#1d4f91" stroke-width="1.6" marker-end="url(#pointe)"/><path d="M827.4,134 C887.4,134 940,113 1000,113" fill="none" stroke="#1d4f91" stroke-width="1.6" marker-end="url(#pointe)"/><path d="M330,548 C270,548 217.2,443 157.2,443" fill="none" stroke="#1d4f91" stroke-width="1.6" marker-end="url(#pointe)"/><path d="M457.2,569 C567.2,569 601.6,113 491.6,113" fill="none" stroke="#1d4f91" stroke-width="1.6" marker-end="url(#pointe)"/><rect x="30" y="70" width="153.0" height="168" fill="white" stroke="#222" stroke-width="1.5"/>
+<rect x="30" y="70" width="153.0" height="30" fill="#3b2a1a"/>
+<text x="106.5" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">REPRESENTANT</text>
+<text x="42" y="118" font-size="14" text-decoration="underline" style="font-family:DejaVu Sans,Arial,sans-serif">id_representant</text>
+<text x="42" y="139" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">login</text>
+<text x="42" y="160" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">mot_de_passe</text>
+<text x="42" y="181" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">nom</text>
+<text x="42" y="202" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">prenom</text>
+<text x="42" y="223" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">cercle</text><rect x="330" y="70" width="161.6" height="189" fill="white" stroke="#222" stroke-width="1.5"/>
+<rect x="330" y="70" width="161.6" height="30" fill="#3b2a1a"/>
+<text x="410.8" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">COMMANDE</text>
+<text x="342" y="118" font-size="14" text-decoration="underline" style="font-family:DejaVu Sans,Arial,sans-serif">id_commande</text>
+<text x="342" y="139" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">activite</text>
+<text x="342" y="160" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">date_commande</text>
+<text x="342" y="181" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">date_retrait</text>
+<text x="342" y="202" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">date_retour</text>
+<text x="342" y="223" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">statut</text>
+<text x="342" y="244" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">#id_representant</text><rect x="640" y="70" width="187.4" height="210" fill="white" stroke="#222" stroke-width="1.5"/>
+<rect x="640" y="70" width="187.4" height="30" fill="#3b2a1a"/>
+<text x="733.7" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">LIGNE_COMMANDE</text>
+<text x="652" y="118" font-size="14" text-decoration="underline" style="font-family:DejaVu Sans,Arial,sans-serif">#id_commande</text>
+<text x="652" y="139" font-size="14" text-decoration="underline" style="font-family:DejaVu Sans,Arial,sans-serif">#id_boisson</text>
+<text x="652" y="160" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">qte_demandee</text>
+<text x="652" y="181" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">qte_confirmee</text>
+<text x="652" y="202" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">qte_retiree</text>
+<text x="652" y="223" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">qte_rendue_complete</text>
+<text x="652" y="244" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">qte_rendue_ouverte</text>
+<text x="652" y="265" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">prix_caisse</text><rect x="1000" y="70" width="170.2" height="147" fill="white" stroke="#222" stroke-width="1.5"/>
+<rect x="1000" y="70" width="170.2" height="30" fill="#3b2a1a"/>
+<text x="1085.1" y="90" text-anchor="middle" fill="white" font-weight="bold" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">BOISSON</text>
+<text x="1012" y="118" font-size="14" text-decoration="underline" style="font-family:DejaVu Sans,Arial,sans-serif">id_boisson</text>
+<text x="1012" y="139" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">libelle</text>
+<text x="1012" y="160" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">unites_par_caisse</text>
+<text x="1012" y="181" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">prix_caisse</text>
+<text x="1012" y="202" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">stock</text><rect x="30" y="400" width="127.19999999999999" height="189" fill="white" stroke="#222" stroke-width="1.5"/>
+<rect x="30" y="400" width="127.19999999999999" height="30" fill="#3b2a1a"/>
+<text x="93.6" y="420" text-anchor="middle" fill="white" font-weight="bold" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">EMPLOYE</text>
+<text x="42" y="448" font-size="14" text-decoration="underline" style="font-family:DejaVu Sans,Arial,sans-serif">id_employe</text>
+<text x="42" y="469" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">login</text>
+<text x="42" y="490" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">mot_de_passe</text>
+<text x="42" y="511" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">nom</text>
+<text x="42" y="532" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">prenom</text>
+<text x="42" y="553" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">departement</text>
+<text x="42" y="574" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">fonction</text><rect x="330" y="400" width="127.19999999999999" height="189" fill="white" stroke="#222" stroke-width="1.5"/>
+<rect x="330" y="400" width="127.19999999999999" height="30" fill="#3b2a1a"/>
+<text x="393.6" y="420" text-anchor="middle" fill="white" font-weight="bold" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">DOCUMENT</text>
+<text x="342" y="448" font-size="14" text-decoration="underline" style="font-family:DejaVu Sans,Arial,sans-serif">id_document</text>
+<text x="342" y="469" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">titre</text>
+<text x="342" y="490" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">categorie</text>
+<text x="342" y="511" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">fichier</text>
+<text x="342" y="532" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">date_depot</text>
+<text x="342" y="553" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">#id_employe</text>
+<text x="342" y="574" font-size="14" style="font-family:DejaVu Sans,Arial,sans-serif">#id_commande</text><text x="30" y="720" font-size="13" style="font-family:DejaVu Sans,Arial,sans-serif"><tspan font-weight="bold">REPRESENTANT</tspan> (<tspan text-decoration="underline">id_representant</tspan>, login, mot_de_passe, nom, prenom, cercle)</text><text x="30" y="746" font-size="13" style="font-family:DejaVu Sans,Arial,sans-serif"><tspan font-weight="bold">COMMANDE</tspan> (<tspan text-decoration="underline">id_commande</tspan>, activite, date_commande, date_retrait, date_retour, statut, #id_representant)</text><text x="30" y="772" font-size="13" style="font-family:DejaVu Sans,Arial,sans-serif"><tspan font-weight="bold">BOISSON</tspan> (<tspan text-decoration="underline">id_boisson</tspan>, libelle, unites_par_caisse, prix_caisse, stock)</text><text x="30" y="798" font-size="13" style="font-family:DejaVu Sans,Arial,sans-serif"><tspan font-weight="bold">LIGNE_COMMANDE</tspan> (<tspan text-decoration="underline">#id_commande, #id_boisson</tspan>, qte_demandee, qte_confirmee, qte_retiree, qte_rendue_complete, qte_rendue_ouverte, prix_caisse)</text><text x="30" y="824" font-size="13" style="font-family:DejaVu Sans,Arial,sans-serif"><tspan font-weight="bold">EMPLOYE</tspan> (<tspan text-decoration="underline">id_employe</tspan>, login, mot_de_passe, nom, prenom, departement, fonction)</text><text x="30" y="850" font-size="13" style="font-family:DejaVu Sans,Arial,sans-serif"><tspan font-weight="bold">DOCUMENT</tspan> (<tspan text-decoration="underline">id_document</tspan>, titre, categorie, fichier, date_depot, #id_employe, #id_commande)</text><text x="30" y="688" font-size="15" font-weight="bold" style="font-family:DejaVu Sans,Arial,sans-serif">Schéma relationnel</text><text x="20" y="900" font-size="13" fill="#555" style="font-family:DejaVu Sans,Arial,sans-serif">Clé primaire soulignée, clé étrangère précédée de #. La flèche va de la clé étrangère vers la clé primaire qu'elle référence.</text></svg>

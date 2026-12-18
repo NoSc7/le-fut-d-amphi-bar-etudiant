@@ -1,0 +1,70 @@
+@startuml cas_utilisation
+' Diagramme de cas d'utilisation : qui fait quoi dans l'application
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam usecaseBackgroundColor #fff1c2
+skinparam usecaseBorderColor #7a5b00
+skinparam actorStyle awesome
+
+actor "Représentant\nde cercle" as Rep
+actor "Employé" as Emp
+actor "Comptoir" as Cpt
+actor "Réserve" as Res
+actor "Responsable\nréserve" as Resp
+actor "Coordination" as Coo
+
+Cpt -|> Emp
+Res -|> Emp
+Coo -|> Emp
+Resp -|> Res
+
+rectangle "Extranet (espace cercles)" {
+  usecase "Se connecter" as UC_conn_ext
+  usecase "Passer une commande" as UC_passer
+  usecase "Modifier / annuler sa commande\n(avant la préparation)" as UC_modif
+  usecase "Suivre ses commandes" as UC_suivre
+  usecase "Télécharger son bon\net sa fiche de retour" as UC_docs_rep
+}
+
+rectangle "Intranet (personnel du bar)" {
+  usecase "Se connecter (compte AD)" as UC_conn_int
+  usecase "Consulter le stock" as UC_stock
+  usecase "Consulter les documents" as UC_docs
+  usecase "Confirmer une commande" as UC_conf
+  usecase "Libérer une commande\nnon retirée" as UC_lib
+  usecase "Clôturer et rembourser" as UC_clot
+  usecase "Déposer un document\nde gestion" as UC_dep
+  usecase "Préparer une commande" as UC_prep
+  usecase "Enregistrer le retour\ndes caisses" as UC_ret
+  usecase "Faire l'inventaire" as UC_inv
+  usecase "Valider le retour" as UC_val
+  usecase "Imprimer le bon de retrait" as UC_bon
+  usecase "Enregistrer le retrait" as UC_retrait
+  usecase "Signaler une commande\nnon retirée" as UC_nonret
+}
+
+Rep --> UC_conn_ext
+Rep --> UC_passer
+Rep --> UC_modif
+Rep --> UC_suivre
+Rep --> UC_docs_rep
+
+Emp --> UC_conn_int
+Emp --> UC_stock
+Emp --> UC_docs
+
+Coo --> UC_conf
+Coo --> UC_lib
+Coo --> UC_clot
+Coo --> UC_dep
+
+Res --> UC_prep
+Res --> UC_ret
+Res --> UC_inv
+Resp --> UC_val
+
+Cpt --> UC_bon
+Cpt --> UC_retrait
+Cpt --> UC_nonret
+@enduml

@@ -1,0 +1,54 @@
+/* Fût d'Amphi : une seule feuille de style, volontairement courte */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #f5f5f2; color: #222; line-height: 1.5; }
+a { color: #8a4b0f; }
+
+header { display: flex; align-items: center; gap: 24px; padding: 12px 32px; background: #3b2a1a; color: #fff; flex-wrap: wrap; }
+header a { color: #fff; text-decoration: none; }
+.marque { font-weight: bold; font-size: 1.2em; }
+.marque small { font-weight: normal; opacity: .7; }
+nav { display: flex; gap: 18px; flex: 1; }
+nav a:hover { text-decoration: underline; }
+.compte { display: flex; align-items: center; gap: 8px; }
+.compte small { opacity: .7; }
+
+main { max-width: 960px; margin: 0 auto; padding: 24px 32px; }
+h1 { font-size: 1.6em; margin: 8px 0 16px; }
+h2 { font-size: 1.2em; margin: 28px 0 10px; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 16px; }
+th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #e3e0da; }
+th { background: #eeeae3; font-weight: 600; }
+
+.carte { background: #fff; border: 1px solid #e3e0da; border-radius: 8px; padding: 18px 22px; margin-bottom: 20px; }
+.carte h2 { margin-top: 0; }
+.connexion { max-width: 360px; margin: 80px auto; }
+.connexion h1 { margin-bottom: 0; }
+
+label { display: block; margin-bottom: 12px; font-weight: 600; }
+input[type=text], input[type=password], input[type=date], input[type=file], select { display: block; width: 100%; padding: 8px; margin-top: 4px; font: inherit; border: 1px solid #bbb; border-radius: 5px; }
+input[type=number] { width: 80px; padding: 6px; font: inherit; border: 1px solid #bbb; border-radius: 5px; }
+.cote-a-cote { display: flex; gap: 16px; }
+.cote-a-cote label { flex: 1; }
+
+button, .bouton { display: inline-block; padding: 9px 18px; font: inherit; font-weight: 600; color: #fff; background: #b5651d; border: 0; border-radius: 5px; cursor: pointer; text-decoration: none; }
+button:hover, .bouton:hover { background: #8a4b0f; }
+button.secondaire { background: #fff; color: #8a4b0f; border: 1px solid #b5651d; }
+button.lien { background: none; color: #fff; padding: 0; text-decoration: underline; font-weight: normal; }
+.connexion button { width: 100%; }
+.actions { display: flex; gap: 10px; }
+
+.message { background: #e3f4e1; border-left: 4px solid #3c8d3a; padding: 10px 14px; }
+.erreur { background: #fbe4e1; border-left: 4px solid #c0392b; padding: 10px 14px; }
+.discret { color: #777; font-weight: normal; }
+.infos { color: #444; }
+
+/* pastilles de statut */
+.statut { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: .8rem; font-weight: 600; vertical-align: middle; background: #e5e5e5; color: #444; }
+.statut-en_attente { background: #fff1c2; color: #7a5b00; }
+.statut-confirmee, .statut-en_preparation { background: #dbe9fb; color: #1d4f91; }
+.statut-prete { background: #d7f2ef; color: #136b62; }
+.statut-retiree, .statut-retour_a_valider { background: #ece0fa; color: #5b2d91; }
+.statut-retour_valide, .statut-cloturee { background: #dff2dc; color: #2c6b28; }
+.statut-retard, .statut-non_retiree { background: #fbe4e1; color: #a12b1e; }
+select { background: #fff; }
